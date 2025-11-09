@@ -1,0 +1,11 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: cook_assistant
+    relative_path: urdf/4600_arm_urdf.urdf
+    xacro_args: ""
+  SRDF:
+    relative_path: config/4600_arm_urdf.srdf
+  CONFIG:
+    author_name: fp
+    author_email: fp@fp.com
+    generated_timestamp: 1719564458

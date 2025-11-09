@@ -1,0 +1,29 @@
+#This is a movit contoller connecting follow_joint_trajectory controller with JointTrajectoryController
+
+controller_list:
+  - name: irb4600_arm_controller
+    action_ns: follow_joint_trajectory
+    type: FollowJointTrajectory
+    default: true
+    joints:
+    - jnt1_rev
+    - jnt2_rev
+    - jnt3_rev
+    - jnt4_rev
+    - jnt5_rev
+    - jnt6_rev
+
+    #constraints:
+      #goal_time: 0.6
+      #stopped_velocity_tolerance: 0
+
+    gains:
+      jnt1_rev: {p: 100.0, i: 0.01, d: 1.0}
+      jnt2_rev: {p: 100.0, i: 0.01, d: 1.0}
+      jnt3_rev: {p: 100.0, i: 0.01, d: 1.0}
+      jnt4_rev: {p: 100.0, i: 0.01, d: 1.0}
+      jnt5_rev: {p: 100.0, i: 0.01, d: 1.0}
+      jnt6_rev: {p: 100.0, i: 0.01, d: 1.0}
+
+    payload: {mass: 10.0, cog: {x: 0.0, y: 0.0, z: 0.1}}
+

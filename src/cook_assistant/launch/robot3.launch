@@ -1,0 +1,120 @@
+<launch>
+    <!--oil-->
+    <param name="oil_description" textfile="$(find cook_assistant)/urdf/oil.urdf"/>
+    <arg name="arg_x_t" default="-0.006722" />
+    <arg name="arg_y_t" default="1.870000" />
+    <arg name="arg_z_t" default="1.000436" />
+    <arg name="arg_R_t" default="0.00" />
+    <arg name="arg_P_t" default="0.00" />
+    <arg name="arg_Y_t" default="0.00" />
+
+    <node name="spawn_urdf_oil" pkg="gazebo_ros" type="spawn_model"
+    args="-param oil_description -urdf -model oil
+    -x $(arg arg_x_t) -y $(arg arg_y_t) -z $(arg arg_z_t)
+    -R $(arg arg_R_t) -P $(arg arg_P_t) -Y $(arg arg_Y_t)" />
+    
+    <!--water-->
+    <param name="water_description" textfile="$(find cook_assistant)/urdf/water.urdf"/>
+    <arg name="arg_x_c" default="-0.502275" />
+    <arg name="arg_y_c" default="1.870000" />
+    <arg name="arg_z_c" default="1.41236" />
+    <arg name="arg_R_c" default="0.00" />
+    <arg name="arg_P_c" default="0.00" />
+    <arg name="arg_Y_c" default="0.00" />
+
+    <node name="spawn_urdf_water" pkg="gazebo_ros" type="spawn_model"
+    args="-param water_description -urdf -model water
+    -x $(arg arg_x_c) -y $(arg arg_y_c) -z $(arg arg_z_c)
+    -R $(arg arg_R_c) -P $(arg arg_P_c) -Y $(arg arg_Y_c)" />
+
+    <!--flour-->
+    <param name="flour_description" textfile="$(find cook_assistant)/urdf/flour.urdf"/>
+    <arg name="arg_x_ca" default="-0.318167" />
+    <arg name="arg_y_ca" default="1.870000" />
+    <arg name="arg_z_ca" default="0.631264" />
+    <arg name="arg_R_ca" default="1.570796" />
+    <arg name="arg_P_ca" default="0.00" />
+    <arg name="arg_Y_ca" default="0.785398" />
+
+    <node name="spawn_urdf_flour" pkg="gazebo_ros" type="spawn_model"
+    args="-param flour_description -urdf -model flour
+    -x $(arg arg_x_ca) -y $(arg arg_y_ca) -z $(arg arg_z_ca)
+    -R $(arg arg_R_ca) -P $(arg arg_P_ca) -Y $(arg arg_Y_ca)" />
+
+    <!--honey-->
+    <param name="honey_description" textfile="$(find cook_assistant)/urdf/honey.urdf"/>
+    <arg name="arg_x_s" default="0.503145" />
+    <arg name="arg_y_s" default="1.870000" />
+    <arg name="arg_z_s" default="1.41236" />
+    <arg name="arg_R_s" default="0.00" />
+    <arg name="arg_P_s" default="0.00" />
+    <arg name="arg_Y_s" default="0.00" />
+
+    <node name="spawn_urdf_honey" pkg="gazebo_ros" type="spawn_model"
+    args="-param honey_description -urdf -model honey
+    -x $(arg arg_x_s) -y $(arg arg_y_s) -z $(arg arg_z_s)
+    -R $(arg arg_R_s) -P $(arg arg_P_s) -Y $(arg arg_Y_s)" />
+
+    <!--milk-->
+    <param name="milk_description" textfile="$(find cook_assistant)/urdf/milk.urdf"/>
+    <arg name="arg_x_b" default="0.15" />
+    <arg name="arg_y_b" default="1.870000" />
+    <arg name="arg_z_b" default="0.998761" />
+    <arg name="arg_R_b" default="0.00" />
+    <arg name="arg_P_b" default="0.00" />
+    <arg name="arg_Y_b" default="0.00" />
+
+    <node name="spawn_urdf_milk" pkg="gazebo_ros" type="spawn_model"
+    args="-param milk_description -urdf -model milk
+    -x $(arg arg_x_b) -y $(arg arg_y_b) -z $(arg arg_z_b)
+    -R $(arg arg_R_b) -P $(arg arg_P_b) -Y $(arg arg_Y_b)" />
+
+    <!-- sono della base, in metri, mi permette di spostare la base del robot in gazibo -->
+    <arg name="arg_x" default="0.00" />
+    <arg name="arg_y" default="0.00" />
+    <arg name="arg_z" default="0.00" />
+    <arg name="arg_R" default="0.00" />
+    <arg name="arg_P" default="0.00" />
+    <arg name="arg_Y" default="0.00" />
+
+    <!--Urdf file path, mi carico la posizione del robot-->
+    <param name="robot_description" textfile="$(find cook_assistant)/urdf/4600_arm_urdf.urdf"/>
+    <!--  va a caricare un file word gazibo personalizzato -->
+    <!--<arg name="exe_worldfile" default="$(find pkg20)/worlds/onlyExample.world" /-->
+
+    <arg name="world_file" default="$(find cook_assistant)/urdf/cook_setup_gofa.world" />
+    <!--spawn a empty gazebo world-->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="use_sim_time" value="true"/>
+        <arg name="debug" value="false"/>
+        <arg name="gui" value="true"/>
+        <arg name="world_name" value="$(arg world_file)"/>
+        <arg name="paused" value="true"/>
+        <scene>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <background>0.7 0.7 0.7 1</background>
+            <!--modified (shadows) to reduce computation effort, default : true-->
+            <shadows>false</shadows>
+        </scene>
+    </include>
+
+    <node name="tf_footprint_base" pkg="tf" type="static_transform_publisher"
+    args="0 0 0 0 0 0 base_link base_footprint 40" />
+
+    <!--spawn model, mi carica il rbt in gazibo con delle agggiunte: che sono i parametri di rotazione e traslazione della base rispetto il mondo gazibo, inoltre i -J jnt2_rev 2 è perchè ha già una rotazione di d2 rad-->
+    <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model"
+    args="-x $(arg arg_x) -y $(arg arg_y) -z $(arg arg_z) -Y $(arg arg_Y) 
+    -param robot_description -urdf -model 4600_arm_urdf -J jnt1_rev 0.0
+    -J jnt2_rev 0.0 -J jnt3_rev 0.0 -J jnt4_rev 0.0 -J jnt5_rev 0.0 -J jnt6_rev 0.0" />
+
+    <!--Load and launch the joint trajectory controller-->
+    <rosparam file ="$(find cook_assistant)/config/joint_trajectory_controller.yaml" command="load"/> <!-- file nella cartella confing per comiunicare gli spostamenti fatti -->
+    <node name= "controller_spawner" pkg= "controller_manager"
+    type="spawner" respawn="false" output="screen"
+    args="joint_state_controller irb4600_arm_controller"/> <!-- inizializzo i controller da comandare che si strovano nel file joint_trajectpry... -->
+
+    <!-- Robot State Publisher for TF of each joint: publishes all the current states of the joint, then RViz can visualize -->
+    <node name="robot_state_publisher" pkg="robot_state_publisher"
+    type="robot_state_publisher" respawn="false" output="screen"/>
+
+</launch>

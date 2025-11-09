@@ -1,0 +1,22 @@
+irb4600_arm_controller: #mi controla il robot
+  type: "position_controllers/JointTrajectoryController"
+  joints:
+    - jnt1_rev
+    - jnt2_rev
+    - jnt3_rev
+    - jnt4_rev
+    - jnt5_rev
+    - jnt6_rev
+
+#Controller to continuously publish joint states/positions 
+joint_state_controller:
+  type: "joint_state_controller/JointStateController"
+  publish_rate: 50
+
+#gazebo_ros_control/pid_gains:
+  #jnt1_rev: {p: 800.0, i: 10.0, d: 100.0}
+  #jnt2_rev: {p: 800.0, i: 10.0, d: 100.0}
+  #jnt3_rev: {p: 800.0, i: 10.0, d: 100.0}
+  #jnt4_rev: {p: 800.0, i: 10.0, d: 100.0}
+  #jnt5_rev: {p: 800.0, i: 10.0, d: 100.0}
+  #jnt6_rev: {p: 800.0, i: 10.0, d: 100.0}
